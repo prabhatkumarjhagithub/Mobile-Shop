@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="text-primary">👨‍💼 Employee List</h2>
+    <a href="{% url 'employee_create' %}" class="btn btn-success mb-3">+ Add Employee</a>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Status</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>DOB</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.get_designation_display }}</td>
+                <td>{{ emp.get_status_display }}</td>
+                <td>{{ emp.phone }}</td>
+                <td>{{ emp.salary }}</td>
+                <td>{{ emp.dob }}</td>
+                <td>
+                    {% if emp.image %}
+                        <img src="{{ emp.image.url }}" width="50" height="50" class="rounded">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center text-danger">No employees found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="text-primary">👨‍💼 Employee List (Store-wise)</h2>
+    <a href="{% url 'employee_create' %}" class="btn btn-success mb-3">+ Add Employee</a>
+
+    {% for store in stores %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h4 class="mb-0">{{ store.name }}</h4>
+                <span>📞 {{ store.contact }}</span>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Status</th>
+                            <th>Phone</th>
+                            <th>Salary</th>
+                            <th>DOB</th>
+                            <th>Image</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in store.employees.all %}
+                        <tr>
+                            <td>{{ emp.id }}</td>
+                            <td>{{ emp.name }}</td>
+                            <td>{{ emp.get_designation_display }}</td>
+                            <td>{{ emp.get_status_display }}</td>
+                            <td>{{ emp.phone }}</td>
+                            <td>{{ emp.salary }}</td>
+                            <td>{{ emp.dob }}</td>
+                            <td>
+                                {% if emp.image %}
+                                    <img src="{{ emp.image.url }}" width="50" height="50" class="rounded">
+                                {% else %}
+                                    No Image
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-danger">No employees in this store</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-center text-danger">❌ No stores found</p>
+    {% endfor %}
+</div>
+</body>
+</html>

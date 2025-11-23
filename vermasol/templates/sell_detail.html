@@ -1,0 +1,17 @@
+{% extends "store_base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>📝 Sell Detail</h2>
+  <ul class="list-group">
+    <li class="list-group-item"><b>ID:</b> {{ sell.id }}</li>
+    <li class="list-group-item"><b>Product:</b> {{ sell.product.product_name }}</li>
+    <li class="list-group-item"><b>Quantity:</b> {{ sell.quantity }}</li>
+    <li class="list-group-item"><b>Amount:</b> {{ sell.amount }}</li>
+    <li class="list-group-item"><b>Sell Type:</b> {{ sell.get_sell_type_display }}</li>
+    <li class="list-group-item"><b>Payment Method:</b> {{ sell.get_payment_method_display }}</li>
+    <li class="list-group-item"><b>Selling By:</b> {{ sell.selling_by.username }}</li>
+    <li class="list-group-item"><b>Sell Date:</b> {{ sell.sell_date|date:"Y-m-d H:i" }}</li>
+  </ul>
+</div>
+{% endblock %}

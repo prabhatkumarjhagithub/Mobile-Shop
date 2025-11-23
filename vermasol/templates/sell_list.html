@@ -1,0 +1,57 @@
+{% extends "store_base.html" %}
+
+{% block content %}
+<h2>Payments</h2>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Product Name</th>
+      <th>Sell Type</th>
+      <th>Payment Amount</th>
+      <th>Loan Number</th>
+      <th>EMI Tenure</th>
+      <th>EMI Per Month</th>
+      <th>Payment Date</th>
+      <th>EMI Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for payment in payments %}
+    <tr>
+      <td>{{ payment.product_name }}</td>
+      <td>{{ payment.sell_type }}</td>
+      <td>₹{{ payment.payment_amount }}</td>
+      <td>{{ payment.loan_number|default:"-" }}</td>
+      <td>{{ payment.emi_tenure|default:"-" }}</td>
+      <td>
+        {% if payment.emi_per_month %}
+          ₹{{ payment.emi_per_month }}
+        {% else %}
+          -
+        {% endif %}
+      </td>
+      <td>{{ payment.payment_date|date:"M d, Y" }}</td>
+      <td>
+  {% if payment.sell_type == "EMI" %}
+    {# If template has `store` in context, use it; otherwise fall back to payment.store.id #}
+    {% if store %}
+      <a href="{% url 'emi_detail' store.id payment.id %}" class="btn btn-info btn-sm">
+  View EMI Details
+</a>
+
+    {% else %}
+      <a href="{% url 'emi_detail' store.id payment.id %}" class="btn btn-info btn-sm">
+        View EMI Details
+      </a>
+    {% endif %}
+  {% else %}
+    <span class="badge bg-success">Paid in Full</span>
+  {% endif %}
+</td>
+
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

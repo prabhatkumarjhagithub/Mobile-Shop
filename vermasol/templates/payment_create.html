@@ -1,0 +1,32 @@
+{% extends "store_base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-primary">💳 Create Payment</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="sell" class="form-label">Select Sell</label>
+      <select name="sell" id="sell" class="form-select" required>
+        <option value="">Select a sell</option>
+        {% for sell in sells %}
+          <option value="{{ sell.id }}">{{ sell.product.product_name }} - ₹{{ sell.selling_price }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="payment_date" class="form-label">Payment Date</label>
+      <input type="date" name="payment_date" id="payment_date" class="form-control" value="{{ today }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="payment_amount" class="form-label">Payment Amount</label>
+      <input type="number" step="0.01" name="payment_amount" id="payment_amount" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Payment</button>
+  </form>
+</div>
+{% endblock %}

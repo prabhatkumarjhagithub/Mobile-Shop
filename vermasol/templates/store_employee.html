@@ -1,0 +1,49 @@
+{% extends "store_base.html" %}
+
+
+{% block content %}  
+<h5>👨‍💼 Employees List  here:</h5>
+          <table class="table table-bordered table-striped employee-table">
+            <thead class="table-light">
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>📞 Phone</th>
+                <th>Designation</th>
+                <th>💰 Salary</th>
+                <th>📅 Start Date</th>
+                <th>📅 End Date</th>
+                <th>🆔 Aadhaar</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for emp in employees %}
+                <tr>
+                  <td>{{ emp.emp.name }}</td>
+                  <td>{{ emp.emp.email }}</td>
+                  <td>{{ emp.emp.phone }}</td>
+                  <td>{{ emp.emp.designation|default:"N/A" }}</td>
+                  <td>{{ emp.emp.salary }}</td>
+                  <td>{{ emp.emp.start_date|default:"N/A" }}</td>
+                  <td>{{ emp.emp.end_date|default:"N/A" }}</td>
+                  <td>{{ emp.emp.adhar_number }}</td>
+                  <td>
+                    {% if emp.status == 'active' %}
+                      Active ✅
+                    {% elif emp.status == 'notice' %}
+                      Notice ⏳
+                    {% else %}
+                      Inactive ❌
+                    {% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="9" class="text-center">No employees found for this store.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+{% endblock %}
+

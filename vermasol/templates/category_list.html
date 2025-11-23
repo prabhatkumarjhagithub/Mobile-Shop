@@ -1,0 +1,51 @@
+{% extends "store_base.html" %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Categories</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+  <h2 class="text-success">🗂️ Categories</h2>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Parent</th>
+        <th>Is Parent?</th>
+        <th>Created Date</th>
+        <th>Updated Date</th>
+        <th>Created By</th>
+        <th>Updated By</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in categories %}
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.name }}</td>
+          <td>{% if c.parent %} {{ c.parent.name }} {% else %} None {% endif %}</td>
+          <td>{% if c.is_parent %} ✅ Yes {% else %} ❌ No {% endif %}</td>
+          <td>{{ c.created_date }}</td>
+          <td>{{ c.updated_date }}</td>
+          <td>{% if c.created_by %} {{ c.created_by.username }} {% else %} N/A {% endif %}</td>
+          <td>{% if c.updated_by %} {{ c.updated_by.username }} {% else %} N/A {% endif %}</td>
+          <td><a href="{% url 'category_list' store_id=store.id %}" class="btn btn-sm btn-primary">View</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="text-center">No categories found</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
+
+{% endblock %}

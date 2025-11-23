@@ -1,0 +1,48 @@
+{% extends "store_base.html" %}
+
+{% block content %}
+<h2>EMI Details for {{ store.name }}</h2>
+
+{% if payment %}
+  <p><strong>Product:</strong> {{ payment.product_name }}</p>
+  <p><strong>Loan Number:</strong> {{ payment.loan_number }}</p>
+  <p><strong>Total Tenure:</strong> {{ payment.emi_tenure }} months</p>
+  <p><strong>EMI Per Month:</strong> ₹{{ payment.emi_per_month }}</p>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>EMI No</th>
+        <th>Due Date</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for emi in emis %}
+      <tr data-emi-id="{{ emi.id }}">
+        <td>EMI {{ emi.emi_number }}</td>
+        <td>{{ emi.due_date|date:"M d, Y" }}</td>
+        <td>₹{{ emi.amount }}</td>
+        <td>
+          <select class="status-dropdown form-select form-select-sm" data-emi-id="{{ emi.id }}">
+            <option value="False" {% if not emi.paid %}selected{% endif %}>Unpaid</option>
+            <option value="True" {% if emi.paid %}selected{% endif %}>Paid</option>
+          </select>
+          <span class="loader spinner-border spinner-border-sm text-primary" role="status" style="display:none;"></span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div class="alert alert-info">
+    No payments found for this store.
+  </div>
+{% endif %}
+
+<a href="{% url 'sell_list' store_id=store.id %}" class="btn btn-secondary">Back to Payments</a>
+
+{% endblock %}
+
+
